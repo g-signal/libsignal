@@ -43,9 +43,13 @@ def bridge_path(*bridge: str) -> str:
     return os.path.join('rust', 'bridge', *bridge, 'Cargo.toml')
 
 
+PODSPEC_PATH = 'LibSignalClient.podspec'
+PODSPEC_BA_SUFFIX = '-BA'
+
+
 VERSION_FILES = [
     ('RELEASE_NOTES.md', RELEASE_NOTES_PATTERN),
-    ('LibSignalClient.podspec', PODSPEC_PATTERN),
+    (PODSPEC_PATH, PODSPEC_PATTERN),
     (os.path.join('java', 'build.gradle'), GRADLE_PATTERN),
     (os.path.join('node', 'package.json'), NODE_PATTERN),
     (os.path.join('rust', 'core', 'src', 'version.rs'), RUST_PATTERN),
@@ -61,7 +65,10 @@ def main() -> int:
         if new_version[0] == 'v':
             new_version = new_version[1:]
         for (path, pattern) in VERSION_FILES:
-            update_version(path, pattern, new_version)
+            version = new_version
+            if path == PODSPEC_PATH and read_version(path, pattern).endswith(PODSPEC_BA_SUFFIX):
+                version += PODSPEC_BA_SUFFIX
+            update_version(path, pattern, version)
         # It's hard to update the package-lock.json file in a straightforward way with regexes, so use the appropriate
         # tool.
         subprocess.run(['npm', 'install', '--package-lock-only'], cwd='node')
@@ -71,6 +78,8 @@ def main() -> int:
     found_versions = collections.defaultdict(list)
     for (path, pattern) in VERSION_FILES:
         version = read_version(path, pattern)
+        if path == PODSPEC_PATH:
+            version = version.removesuffix(PODSPEC_BA_SUFFIX)
         found_versions[version].append(path)
 
     if len(found_versions) != 1:
