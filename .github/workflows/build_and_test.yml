@@ -537,7 +537,7 @@ jobs:
 
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-14]
+        os: [ubuntu-latest, windows-latest, macos-15]
 
     needs: changes
 
@@ -695,7 +695,7 @@ jobs:
   swift_cocoapod:
     name: Swift CocoaPod
 
-    runs-on: macos-14  # 不升级，xlarge 需要付费账户
+    runs-on: macos-15  # 不升级，xlarge 需要付费账户
 
     needs: changes
 

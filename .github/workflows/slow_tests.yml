@@ -22,7 +22,7 @@ on:
         required: true
         # This is redundant with specifying it at the use site, but makes it appear in the website UI.
         # See https://github.com/actions/runner-images/blob/main/README.md#available-images
-        default: 'macos-14'
+        default: 'macos-15'
       ignore_kt_tests:
         type: boolean
         description: 'Skip Key Transparency tests (sets LIBSIGNAL_TESTING_IGNORE_KT_TESTS)'
@@ -364,7 +364,7 @@ jobs:
 
   swift-cocoapod:
     name: Swift CocoaPod (all architectures)
-    runs-on: ${{ inputs.ios_runner || 'macos-14' }}  # 不升级，xlarge 需要付费账户
+    runs-on: ${{ inputs.ios_runner || 'macos-15' }}  # 不升级，xlarge 需要付费账户
     if: ${{ github.event_name != 'schedule' || (github.repository_owner == 'signalapp' && endsWith(github.repository, '-private')) }}
     timeout-minutes: 45
 
