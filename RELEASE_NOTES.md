@@ -1,4 +1,4 @@
-v0.87.5
+v0.87.8
 
 - SPQR: upgrade to v1.5.0.
 
